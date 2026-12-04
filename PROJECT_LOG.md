@@ -9,7 +9,7 @@
 ---
 
 ## 2026-12-04 -- Notes files blocked on the public site (John: "i dont want track kings on the site yet")
-- Netlify publishes the repo root, so every `.md` file was readable at burningedgesdfs.com. `netlify.toml` now returns 404 (forced redirects) for PROJECT_LOG.md, ARCHITECTURE.md, CLAUDE.md, PBC_DATA_CONTRACT.md and chain-poller/README.md. **A new .md file needs its own rule.**
+- Netlify publishes the repo root, so every `.md` file was readable at burningedgesdfs.com. The `build` command in `netlify.toml` now **deletes all `.md` files from the build copy** before publishing (the repo keeps them). A first try with forced 404 redirects (0fab411) still served `/project_log.md` in lowercase.
 - **Track Kings stays off the site until John says otherwise:** no page, hub card or feed. Other non-page files in the repo are still publicly fetchable.
 
 ## 2026-12-04 -- 2026 Track Kings Racing (NASCAR) pack priced before the drop: book $15.01, 2x $30.02
