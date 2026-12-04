@@ -8,6 +8,10 @@
 
 ---
 
+## 2026-12-04 -- Notes files blocked on the public site (John: "i dont want track kings on the site yet")
+- Netlify publishes the repo root, so every `.md` file was readable at burningedgesdfs.com. `netlify.toml` now returns 404 (forced redirects) for PROJECT_LOG.md, ARCHITECTURE.md, CLAUDE.md, PBC_DATA_CONTRACT.md and chain-poller/README.md. **A new .md file needs its own rule.**
+- **Track Kings stays off the site until John says otherwise:** no page, hub card or feed. Other non-page files in the repo are still publicly fetchable.
+
 ## 2026-12-04 -- 2026 Track Kings Racing (NASCAR) pack priced before the drop: book $15.01, 2x $30.02
 - **Pack:** $10, 4 cards, **12,640 packs**, drops ~11:00 AM ET 12/4. 2 Base/Base Cars #/272 + 1 base parallel (#/95 to 1/1) + 1 insert (#/49, #/25-#/10, or #/49-1/1). 51 cardsets, up to 1,210 cards. Pack SKU `850143BC-TK-RAC-1`; card prefixes **`packcard-2462`** and **`packcard-2411`** (Ka-Vroom). Pre-drop: 11,900 with Panini, 398 unopened with collectors. Limits: one transaction per account in the first 10 min, 20 packs per transaction.
 - **Slot pools:** parallel = /95 8,835, /25 2,325, /10 930, /5 465, 1/1 93. Insert = /49 4,704, other /25 5,700, Ka-Vroom /25 500, other /10 960, Ka-Vroom Gold /10 200, /5 480, 1/1 96.

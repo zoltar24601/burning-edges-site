@@ -1,6 +1,34 @@
 [build]
   publish = "."
   functions = "netlify/functions"
+
+# Internal notes live in the repo but must not be readable on the public site.
+# Netlify cannot wildcard by extension, so add a rule for every new .md file.
+[[redirects]]
+  from = "/PROJECT_LOG.md"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/ARCHITECTURE.md"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/PBC_DATA_CONTRACT.md"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/chain-poller/README.md"
+  to = "/index.html"
+  status = 404
+  force = true
 [[redirects]]
   from = "/api/golf-cut"
   to = "/.netlify/functions/golf-cut"
