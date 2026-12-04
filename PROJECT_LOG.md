@@ -4,9 +4,35 @@
 
 **Site:** burningedgesdfs.com (Netlify, auto-deploys on every push to `main`) · **Repo:** `zoltar24601/burning-edges-site` · **Backend:** Supabase · **Stack:** vanilla HTML/CSS/JS · **Owner:** John
 
-**Last updated:** 2026-11-11
+**Last updated:** 2026-12-04
 
 ---
+
+## 2026-12-04 -- 2026 Track Kings Racing (NASCAR) pack priced before the drop: book $15.01, 2x $30.02
+- **Pack:** $10, 4 cards, **12,640 packs**, drops ~11:00 AM ET 12/4. 2 Base/Base Cars #/272 + 1 base parallel (#/95 to 1/1) + 1 insert (#/49, #/25-#/10, or #/49-1/1). 51 cardsets, up to 1,210 cards. Pack SKU `850143BC-TK-RAC-1`; card prefixes **`packcard-2462`** and **`packcard-2411`** (Ka-Vroom). Pre-drop: 11,900 with Panini, 398 unopened with collectors. Limits: one transaction per account in the first 10 min, 20 packs per transaction.
+- **Slot pools:** parallel = /95 8,835, /25 2,325, /10 930, /5 465, 1/1 93. Insert = /49 4,704, other /25 5,700, Ka-Vroom /25 500, other /10 960, Ka-Vroom Gold /10 200, /5 480, 1/1 96.
+- **Values used:** base #/272 $1; parallels /95 $2, /25 $5, /10 $8, /5 $15, 1/1 $50; inserts /49 $3, /25 $5, /10 $8, /5 $15, 1/1 $50; Ka-Vroom /25 by bid (avg ~$27, the one unbid card $15); other Ka-Vroom Gold by bid (Harvick $100, Elliott and B. Wallace $38, Johnson $20, six at $15), $40 if unbid. Special serials (runs 5+): #1 3x, last 2x. Jersey serials ignored.
+- **John's values, Petty / Zilisch / Earnhardt Jr / Gordon Ka-Vroom Gold /10:** #1 **$1,000**, #10 **$500**, #2-#9 **$200**. Pre-drop bids: Petty #1 $1,000, others $200; Zilisch #1 $1,000, others $125; Earnhardt $200 and Gordon $150 on all serials (Gordon #4 listed $850). The four cards are ~$0.98 of each pack.
+
+| Part of the pack | Per pack |
+|---|---|
+| 2 base | $2.00 |
+| Base parallel | $3.82 |
+| Inserts other than Ka-Vroom | $4.93 |
+| Ka-Vroom (/25 + Gold, normal serials) | $2.11 |
+| #1 and last-serial premium | $2.15 |
+| **Book** | **$15.01** (2x **$30.02**, 2.5x $37.53) |
+
+- **How it moved:** $16.70 first pass (the Petty / Zilisch $1,000 bids wrongly applied to every serial) -> $15.00 (#1 only; John caught it) -> $15.13 (John: #10 $500, others $200) -> $14.88 (all Ka-Vroom bids read, not just the top 30) -> **$15.01** (John: Earnhardt and Gordon the same as Petty and Zilisch).
+- **Evidence:** ~100 chain card sales 12/3 to early 12/4 (typical /272 $1, /95 $2, /49 $3, /25 $5, /10 $5; /5 only two sales, $5 and $40). 720 of 1,210 cards had a bid. Bids alone (unbid = $0, John's values not applied) came to ~$10. 2025 Prizm Racing sales (`packcard-2263`, since 10/28) run lower, medians mostly $1-4 from /251 down to /10.
+- **Soft spots:** 1/1 at $50 may be high (10 of 189 had a bid, middle ~$35; at $25 book is ~$0.37 less). /10 at $8 is above the $5 sales. Base #/272 bids average ~$2 against the $1 used. First-pass low / high cases were ~$9 / ~$23 (not recomputed).
+- **Resale judgment (Claude, not model output):** ~$15 or a bit under. The sticker pack's pre-release numbers faded within days of release.
+- **Method note:** the pack page's CONTENT tab gives cardsets and runs; PACK CHECKLIST sorted by Best offer loads 30 more rows each time the last row scrolls into view; a card page shows bids per serial, so check big bids there.
+- **Next:** a one-time scheduled task (`reprice-track-kings-after-drop`, 11:45 AM ET 12/4) re-prices from post-drop sales, bids and any pack market. No site page or refresh function built for this pack.
+
+## 2026-11-17 -- 2022 Mosaic RTWC: three value overrides (logged 12/4 from the code comments)
+- Added to `mosaic22.OVR` in `tools/card-pack-model.mjs`: **Messi Base Silver $50** (global offer $43 on every serial, avg sale $38, floor $70); **Messi Base Mosaic Red $100** (Jul-26 sales $215/$200, floor $350, no global offer); **Bellingham Breakaway Mosaic Gold Fluorescent $150** (global offer $125 on all serials, avg sale $242).
+- Reaches the live `/mosaic22` price only once pushed to `main`; the effect on book was not recorded.
 
 ## 2026-11-11 (3:50pm) -- The $9 floor is gone; $10 wall 4,744; John 860 packs, 481 ahead of his first
 - **Wall (3:50pm ET, John: "lets do it again"):** the **$9 floor is gone**: DZGZC27S's 43 listings at $9 are no longer on the list (almost certainly bought, in under 9 h; they could also have been delisted or repriced above $10, and DZGZC27S has none on the $10 wall), floor back to $10. The **$10 wall is 4,744** (90 sellers; the first $11 is row 4,745), +66 since 7:20am. Latest sale $10, avg sale $10.57, top sale $20. Total listings **9,427** (9,419), sealed with collectors **48,449** (48,588; -139 in 8.5 h, in line with the ~143 opens in that time).
@@ -459,6 +485,13 @@ Lists unopened packs at one whole-dollar price (built for the 684 sticker packs;
 - **Guards:** every click goes through `safeClick` (label allow-list + deny list for Open pack / Buy / Remove listing / Cancel listing, and refuses once stopped); the confirm is recorded in `lister_run.pending` before the click and never repeated (max 2 attempts per pack); `blocked()` stops on a sign-in page, password box, "Just a moment" page, a visible captcha challenge frame or rate-limit style toast -- it never touches a captcha; no auto-resume of a run silent for over 90 s; a reload of the same tab within that time resumes (tab id in `sessionStorage`, heartbeat in `lister_beat`).
 - **State (`chrome.storage.local`):** `lister_cfg` (popup writes), `lister_run` (content script: listed, last 30 listings, pending, attempts), `lister_active`, `lister_beat`, `lister_status`, `lister_owner`. The popup and badge only read them.
 - **Limits:** the tab must stay visible (hidden tabs are throttled; the page requests a screen wake lock); one tab; each pack costs ~L/10 extra fast "Load more" clicks once L packs are listed (list order, no sort option); if Panini changes its markup a run stops with "Could not find ...".
+
+## `pack_delister` v0.1.0 (2026-11-20) -- DONE, working (John ran it live 11/20: "working great"; asked for "make a pack delist bot ... delist and relist at 8")
+Removes listed packs and relists them at a new whole-dollar price (default $8). Lives at `C:\Users\johnq\OneDrive\Desktop\pack_lister\pack_delister\` (own MV3 extension, storage keys `delister_*`, not in this repo); built from pack_lister v0.2.1 (same selectors, guards, 8-15 s pacing).
+- **Modes:** remove + relist (default) or remove only; assist (you click each confirm) or auto. **Never raises a listing:** packs already listed at or below the "leave alone" price (default 8) are skipped. Count cap counts handled packs only.
+- **Remove step:** the Remove listing button is found by label and its confirm dialog by a lone visible button reading Confirm / Yes / Remove / Remove listing / Delist / OK. Built blind, then confirmed working by John's live run (11/20); if Panini changes the dialog the run stops with "Could not find ...". A "Redo every listed pack anyway" checkbox (skip = -1) also redoes packs already at or below the leave-alone price.
+- **Failure case to know:** if a remove works but the relist fails, the pack stays UNLISTED and the run stops naming the pack id (list it by hand or with pack_lister). Remove/relist clicks are recorded before they happen and never repeated.
+- Syntax-checked in headless Chrome (no Node on this PC); John's live run is the real test.
 
 ---
 

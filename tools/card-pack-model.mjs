@@ -59,6 +59,9 @@ export const PRODUCTS = {
       "Cristiano Ronaldo|Autographs Mosaic Gold": 800,
       "Cristiano Ronaldo|Breakaway Mosaic Gold Fluorescent": 600,
       "Neymar|Base Mosaic Gold": 400,
+      "Lionel Messi|Base Silver": 50,                      // 2026-11-17: global offer $43 on every serial, avg sale $38, floor $70
+      "Lionel Messi|Base Mosaic Red": 100,                 // 2026-11-17: Jul-26 sales $215/$200, floor $350, no global offer
+      "Jude Bellingham|Breakaway Mosaic Gold Fluorescent": 150, // 2026-11-17: global offer $125 on all serials, avg sale $242
     },
   },
 };
